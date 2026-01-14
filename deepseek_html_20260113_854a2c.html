@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter Education Philippines</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0038a8;
+            --secondary: #ce1126;
+            --accent: #ffc72c;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 56, 168, 0.9), rgba(206, 17, 38, 0.8)), url('https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 0.8rem 1.8rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #ffb100;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Content Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Cards */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-icon {
+            background-color: var(--primary);
+            color: white;
+            font-size: 2rem;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .info-item i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Steps */
+        .steps-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            text-align: center;
+            padding: 2rem 1rem;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        /* Government Structure Section */
+        .gov-levels {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gov-level {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .gov-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .gov-header i {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+
+        .gov-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .gov-content {
+            padding: 2rem;
+        }
+
+        .gov-branch {
+            margin-bottom: 2rem;
+        }
+
+        .gov-branch h4 {
+            color: var(--secondary);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .gov-branch ul {
+            list-style-position: inside;
+            margin-left: 1rem;
+        }
+
+        .gov-branch li {
+            margin-bottom: 0.8rem;
+            padding-left: 0.5rem;
+        }
+
+        .gov-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        .gov-table th {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .gov-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .gov-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            background-color: white;
+            padding: 1.2rem;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Resources */
+        .resources-list {
+            list-style: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .resources-list li {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background-color: white;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 1rem 0;
+                text-align: center;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+
+            .gov-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-vote-yea"></i>
+                <h1>Voter Education PH</h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#importance">Importance</a></li>
+                <li><a href="#government">Government Structure</a></li>
+                <li><a href="#steps">Voting Steps</a></li>
+                <li><a href="#requirements">Requirements</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Empowering Filipino Voters Through Education</h2>
+            <p>Your comprehensive guide to understanding the voting process, government structure, and your rights as a citizen in Philippine elections.</p>
+            <a href="#government" class="btn">Explore Government Structure</a>
+        </div>
+    </section>
+
+    <!-- Government Structure Section -->
+    <section id="government">
+        <div class="container">
+            <h2 class="section-title">Philippine Government Structure & Functions</h2>
+            <p style="text-align: center; margin-bottom: 2rem; max-width: 900px; margin-left: auto; margin-right: auto;">
+                Understanding how the Philippine government is structured helps citizens know who to hold accountable and how their votes impact different levels of governance.
+            </p>
+            
+            <div class="gov-levels">
+                <!-- National Government -->
+                <div class="gov-level">
+                    <div class="gov-header">
+                        <i class="fas fa-landmark"></i>
+                        <h3>National Government</h3>
+                    </div>
+                    <div class="gov-content">
+                        <p>The national government exercises sovereignty over the entire Philippine territory. It is divided into three branches:</p>
+                        
+                        <div class="gov-branch">
+                            <h4>Executive Branch</h4>
+                            <ul>
+                                <li><strong>President:</strong> Chief executive, head of state, and commander-in-chief of armed forces</li>
+                                <li><strong>Vice President:</strong> May be appointed to cabinet positions</li>
+                                <li><strong>Cabinet Secretaries:</strong> Head executive departments (DPWH, DepEd, DOH, etc.)</li>
+                                <li><strong>Functions:</strong> Enforce laws, manage foreign relations, prepare national budget, appoint officials</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="gov-branch">
+                            <h4>Legislative Branch</h4>
+                            <ul>
+                                <li><strong>Congress:</strong> Bicameral legislature (Senate and House of Representatives)</li>
+                                <li><strong>Senate:</strong> 24 senators elected nationwide; 6-year terms</li>
+                                <li><strong>House of Representatives:</strong> District representatives (80%) and party-list representatives (20%)</li>
+                                <li><strong>Functions:</strong> Create laws, approve national budget, conduct investigations, declare war</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="gov-branch">
+                            <h4>Judicial Branch</h4>
+                            <ul>
+                                <li><strong>Supreme Court:</strong> Highest court; 1 Chief Justice + 14 Associate Justices</li>
+                                <li><strong>Lower Courts:</strong> Court of Appeals, Regional Trial Courts, Metropolitan Trial Courts</li>
+                                <li><strong>Special Courts:</strong> Sandiganbayan (anti-graft court), Court of Tax Appeals</li>
+                                <li><strong>Functions:</strong> Interpret laws, settle legal disputes, judicial review, protect constitutional rights</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Local Government Units (LGU) -->
+                <div class="gov-level">
+                    <div class="gov-header">
+                        <i class="fas fa-city"></i>
+                        <h3>Local Government Units (LGUs)</h3>
+                    </div>
+                    <div class="gov-content">
+                        <p>LGUs enjoy local autonomy and are responsible for delivering basic services to their constituents. They have four levels:</p>
+                        
+                        <table class="gov-table">
+                            <thead>
+                                <tr>
+                                    <th>LGU Level</th>
+                                    <th>Head Official</th>
+                                    <th>Key Functions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Province</strong></td>
+                                    <td>Governor</td>
+                                    <td>Enforce provincial laws, manage provincial hospitals, implement agricultural programs, maintain provincial roads</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>City/Municipality</strong></td>
+                                    <td>Mayor</td>
+                                    <td>Implement city/municipal ordinances, manage public markets, maintain local roads, oversee public safety</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Barangay</strong></td>
+                                    <td>Barangay Captain</td>
+                                    <td>Maintain peace and order, settle minor disputes, manage barangay health centers, implement community projects</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sangguniang (Council)</strong></td>
+                                    <td>Vice Governor/Vice Mayor</td>
+                                    <td>Create local ordinances, approve local budget, conduct investigations, recommend measures to local chief executive</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="gov-branch" style="margin-top: 2rem;">
+                            <h4>Key LGU Responsibilities:</h4>
+                            <ul>
+                                <li>Agriculture extension and on-site research</li>
+                                <li>Health services (primary hospitals, health centers)</li>
+                                <li>Social welfare services</li>
+                                <li>Environmental management</li>
+                                <li>Infrastructure (local roads, bridges, public buildings)</li>
+                                <li>Tourism development and promotion</li>
+                                <li>Business permits and licensing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Autonomous Regions -->
+                <div class="gov-level">
+                    <div class="gov-header">
+                        <i class="fas fa-globe-asia"></i>
+                        <h3>Autonomous Regions</h3>
+                    </div>
+                    <div class="gov-content">
+                        <div class="gov-branch">
+                            <h4>Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)</h4>
+                            <ul>
+                                <li><strong>Coverage:</strong> Maguindanao, Lanao del Sur, Basilan, Sulu, Tawi-Tawi, Cotabato City, 63 barangays in North Cotabato</li>
+                                <li><strong>Government:</strong> Parliamentary system with Chief Minister as head</li>
+                                <li><strong>Powers:</strong> Sharia justice system, education system, economic zone management, additional revenue sharing</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="gov-branch">
+                            <h4>Cordillera Administrative Region (CAR)</h4>
+                            <ul>
+                                <li><strong>Coverage:</strong> Abra, Apayao, Benguet, Ifugao, Kalinga, Mountain Province, Baguio City</li>
+                                <li><strong>Status:</strong> Administrative region (not autonomous yet)</li>
+                                <li><strong>Pending:</strong> Creation of Cordillera Autonomous Region through organic act</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Constitutional Commissions -->
+                <div class="gov-level">
+                    <div class="gov-header">
+                        <i class="fas fa-balance-scale"></i>
+                        <h3>Constitutional Commissions</h3>
+                    </div>
+                    <div class="gov-content">
+                        <div class="gov-branch">
+                            <h4>Independent Constitutional Bodies</h4>
+                            <p>These commissions enjoy fiscal autonomy and are independent from the three main branches:</p>
+                            
+                            <table class="gov-table">
+                                <thead>
+                                    <tr>
+                                        <th>Commission</th>
+                                        <th>Functions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Commission on Elections (COMELEC)</strong></td>
+                                        <td>Enforce election laws, administer elections, decide election-related cases, register political parties</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Civil Service Commission (CSC)</strong></td>
+                                        <td>Administer civil service, conduct career service exams, enforce ethical standards for government employees</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Commission on Audit (COA)</strong></td>
+                                        <td>Examine government accounts, publish annual financial reports, recommend measures to improve government efficiency</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Office of the Ombudsman</strong></td>
+                                        <td>Investigate graft and corruption cases, prosecute public officials, receive complaints against government agencies</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Importance Section -->
+    <section id="importance" style="background-color: #f0f5ff;">
+        <div class="container">
+            <h2 class="section-title">Why Voter Education Matters</h2>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Strengthens Democracy</h3>
+                        <p>Informed voters make better decisions, which leads to more accountable leadership and stronger democratic institutions in the Philippines.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Prevents Election Fraud</h3>
+                        <p>Educated voters can recognize and report irregularities, helping to ensure free, fair, and honest elections.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Increases Voter Turnout</h3>
+                        <p>When people understand the voting process and its importance, they are more likely to participate in elections.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Information Section -->
+    <section id="requirements">
+        <div class="container">
+            <h2 class="section-title">Voter Requirements & Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <i class="fas fa-id-card"></i>
+                    <h3>Who Can Vote?</h3>
+                    <p>Filipino citizens who are at least 18 years old on election day, have resided in the Philippines for at least one year, and in the place they intend to vote for at least six months.</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>Registration Requirements</h3>
+                    <p>Valid ID, filled-out application form, and biometrics capture at the local COMELEC office. Registration periods are announced before each election.</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>Election Schedule</h3>
+                    <p>National and local elections are held every three years on the second Monday of May. Barangay and SK elections have different schedules.</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Voter's Rights</h3>
+                    <p>Every voter has the right to a secret ballot, to be assisted if illiterate or disabled, and to vote freely without intimidation or coercion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section id="steps" style="background-color: #f0f5ff;">
+        <div class="container">
+            <h2 class="section-title">How to Vote: Step by Step</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Find Your Precinct</h3>
+                    <p>Check your precinct number and location before election day through COMELEC's website or at your local office.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Bring Valid ID</h3>
+                    <p>Bring any valid government-issued ID on election day. Your name must be in the precinct's voter list.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Get Your Ballot</h3>
+                    <p>Proceed to the poll clerk who will verify your identity and give you your official ballot.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Fill Out Ballot</h3>
+                    <p>Go to the voting area and shade the oval next to your chosen candidates completely. Do not overvote.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Submit Your Vote</h3>
+                    <p>Feed your ballot into the vote counting machine. Wait for the confirmation receipt before leaving.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What government positions do we vote for in national elections?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>In national elections, Filipinos vote for: President, Vice President, 12 Senators (out of 24), and District/Party-list Representatives in the House. Local elections (for Governor, Mayor, etc.) are usually held simultaneously.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How does the local government affect my daily life?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Local governments directly impact your community through: garbage collection, public market management, local road maintenance, business permits, public safety (through barangay tanods), health services in barangay health centers, and local ordinances that affect daily activities.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is the difference between national and local officials' responsibilities?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>National officials</strong> handle nationwide concerns: foreign policy, national defense, monetary policy, national highways, international treaties. <strong>Local officials</strong> handle community-specific concerns: local roads, public markets, barangay health centers, local business regulations, waste management in their jurisdiction.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I know which government level to approach for my concerns?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Start with the most local level: <strong>Barangay</strong> for community disputes, minor crimes, local permits. <strong>City/Municipality</strong> for business permits, city ordinances, local infrastructure. <strong>Provincial</strong> for provincial roads, hospitals serving multiple towns. <strong>National agencies</strong> for nationwide policies, passports, national IDs, major infrastructure projects.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" style="background-color: #f0f5ff;">
+        <div class="container">
+            <h2 class="section-title">Helpful Resources</h2>
+            <ul class="resources-list">
+                <li><strong>COMELEC Official Website:</strong> <a href="https://comelec.gov.ph" target="_blank">comelec.gov.ph</a> - Official election information and updates</li>
+                <li><strong>Department of the Interior and Local Government (DILG):</strong> <a href="https://dilg.gov.ph" target="_blank">dilg.gov.ph</a> - Information on local government units and functions</li>
+                <li><strong>Official Gazette:</strong> <a href="https://www.officialgazette.gov.ph" target="_blank">officialgazette.gov.ph</a> - Official publication of government acts and information</li>
+                <li><strong>PPCRV (Parish Pastoral Council for Responsible Voting):</strong> <a href="https://ppcrv.org.ph" target="_blank">ppcrv.org.ph</a> - Citizen's arm for clean elections</li>
+                <li><strong>NAMFREL (National Citizens' Movement for Free Elections):</strong> <a href="https://namfrel.com.ph" target="_blank">namfrel.com.ph</a> - Election monitoring organization</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us for More Information</h2>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject">
+                            <option value="general">General Inquiry</option>
+                            <option value="registration">Registration Questions</option>
+                            <option value="government">Government Structure</option>
+                            <option value="voting">Voting Process</option>
+                            <option value="report">Report an Issue</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Voter Education PH</h3>
+                    <p>Dedicated to providing accurate, non-partisan information about voting and government structure in the Philippines. Empowering citizens to exercise their right to vote responsibly.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#government">Government Structure</a></li>
+                        <li><a href="#importance">Importance of Voting</a></li>
+                        <li><a href="#steps">How to Vote</a></li>
+                        <li><a href="#requirements">Voter Requirements</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Government Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://comelec.gov.ph" target="_blank">COMELEC</a></li>
+                        <li><a href="https://dilg.gov.ph" target="_blank">DILG</a></li>
+                        <li><a href="https://csc.gov.ph" target="_blank">Civil Service Commission</a></li>
+                        <li><a href="https://ombudsman.gov.ph" target="_blank">Office of the Ombudsman</a></li>
+                        <li><a href="https://www.officialgazette.gov.ph" target="_blank">Official Gazette</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Voter Education Philippines. All rights reserved. | This is a sample website for educational purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click',
